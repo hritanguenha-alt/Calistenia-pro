@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="description" content="App completo de Calistenia — Do L-Sit ao Planche" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <title>CALISTENIA PRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- SPLASH -->
+    <div id="splash">
+      <div class="splash-inner">
+        <div class="splash-logo">⬡</div>
+        <h1 class="splash-title">CALISTENIA<br/><span>PRO</span></h1>
+        <p class="splash-sub">Do L-Sit ao Planche</p>
+        <div class="splash-bar"><div class="splash-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="nav">
+      <button class="nav-btn active" data-page="home">🏠</button>
+      <button class="nav-btn" data-page="treinos">📋</button>
+      <button class="nav-btn" data-page="skills">🥇</button>
+      <button class="nav-btn" data-page="timer">⏱️</button>
+      <button class="nav-btn" data-page="progresso">📈</button>
+    </nav>
+
+    <!-- PAGES -->
+    <main id="main">
+
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div class="hero-badge">SEMANA 1 • DIA 1</div>
+          <h2 class="hero-title">Pronto para<br/>treinar?</h2>
+          <p class="hero-sub">Programa completo 6 dias/semana</p>
+          <button class="btn-primary" onclick="startTodayWorkout()">INICIAR TREINO DE HOJE</button>
+        </div>
+
+        <div class="section-title">HOJE: <span id="today-day-label">Segunda-Feira</span></div>
+        <div id="today-preview" class="exercise-list"></div>
+
+        <div class="section-title">AQUECIMENTO</div>
+        <div class="warmup-card">
+          <div class="warmup-item"><span class="wmoji">🔥</span><div><strong>Rotação de Ombros</strong><p>2 × 15 — cada lado</p></div></div>
+          <div class="warmup-item"><span class="wmoji">🔥</span><div><strong>Cat-Cow + Thoracic Twist</strong><p>2 × 10</p></div></div>
+          <div class="warmup-item"><span class="wmoji">🔥</span><div><strong>Dead Hang Passivo</strong><p>3 × 20–30 seg</p></div></div>
+          <div class="warmup-item"><span class="wmoji">🔥</span><div><strong>Agachamento Profundo</strong><p>2 × 10 — mobilidade</p></div></div>
+          <div class="warmup-item"><span class="wmoji">🔥</span><div><strong>Escápula Pull-up</strong><p>2 × 10</p></div></div>
+        </div>
+
+        <div class="section-title">COMO EVOLUIR</div>
+        <div class="evolve-cards">
+          <div class="evolve-card"><div class="ec-num">01</div><strong>Progressive Overload</strong><p>Aumente reps ou série a cada 2 semanas</p></div>
+          <div class="evolve-card"><div class="ec-num">02</div><strong>Qualidade > Quantidade</strong><p>Full ROM sempre. Nada de cheat reps.</p></div>
+          <div class="evolve-card"><div class="ec-num">03</div><strong>Descanso é treino</strong><p>8h de sono. Proteína. Hidratação.</p></div>
+          <div class="evolve-card"><div class="ec-num">04</div><strong>Skill Work Diário</strong><p>15–20 min/dia na skill que quer conquistar</p></div>
+        </div>
+      </section>
+
+      <!-- TREINOS -->
+      <section id="page-treinos" class="page">
+        <div class="page-header">PROGRAMA SEMANAL</div>
+        <div class="day-tabs" id="day-tabs"></div>
+        <div id="workout-detail"></div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="page-skills" class="page">
+        <div class="page-header">SKILLS DE CALISTENIA</div>
+        <p class="page-sub">Do nível básico ao avançado. Selecione uma skill para ver o programa de 15–20 min/dia.</p>
+        <div id="skills-list" class="skills-grid"></div>
+        <div id="skill-detail" class="skill-detail hidden"></div>
+      </section>
+
+      <!-- TIMER -->
+      <section id="page-timer" class="page">
+        <div class="page-header">CRONÔMETRO</div>
+        <div class="timer-hub">
+          <div class="timer-tabs">
+            <button class="ttab active" data-timer="stopwatch">⏱ CRONÔMETRO</button>
+            <button class="ttab" data-timer="countdown">⏳ CONTAGEM</button>
+            <button class="ttab" data-timer="interval">🔁 INTERVALADO</button>
+            <button class="ttab" data-timer="rest">😮‍💨 DESCANSO</button>
+          </div>
+
+          <!-- Stopwatch -->
+          <div id="timer-stopwatch" class="timer-panel active">
+            <div class="big-clock" id="sw-display">00:00.0</div>
+            <div class="laps-box" id="sw-laps"></div>
+            <div class="timer-btns">
+              <button class="tbtn tbtn-start" id="sw-start" onclick="swToggle()">START</button>
+              <button class="tbtn tbtn-lap" onclick="swLap()">LAP</button>
+              <button class="tbtn tbtn-reset" onclick="swReset()">RESET</button>
+            </div>
+          </div>
+
+          <!-- Countdown -->
+          <div id="timer-countdown" class="timer-panel">
+            <div class="big-clock" id="cd-display">05:00</div>
+            <div class="cd-presets">
+              <button onclick="setCd(30)">30s</button>
+              <button onclick="setCd(60)">1min</button>
+              <button onclick="setCd(90)">1:30</button>
+              <button onclick="setCd(120)">2min</button>
+              <button onclick="setCd(180)">3min</button>
+              <button onclick="setCd(300)">5min</button>
+            </div>
+            <div class="timer-btns">
+              <button class="tbtn tbtn-start" id="cd-start" onclick="cdToggle()">START</button>
+              <button class="tbtn tbtn-reset" onclick="cdReset()">RESET</button>
+            </div>
+          </div>
+
+          <!-- Interval -->
+          <div id="timer-interval" class="timer-panel">
+            <div class="interval-cfg">
+              <label>Trabalho (seg)<input type="number" id="iv-work" value="40" min="5" max="300"/></label>
+              <label>Descanso (seg)<input type="number" id="iv-rest" value="20" min="5" max="300"/></label>
+              <label>Rounds<input type="number" id="iv-rounds" value="8" min="1" max="50"/></label>
+            </div>
+            <div class="interval-status">
+              <div class="big-clock" id="iv-display">00:40</div>
+              <div class="iv-info" id="iv-info">Round 1 / 8 — TRABALHO</div>
+            </div>
+            <div class="timer-btns">
+              <button class="tbtn tbtn-start" id="iv-start" onclick="ivToggle()">START</button>
+              <button class="tbtn tbtn-reset" onclick="ivReset()">RESET</button>
+            </div>
+          </div>
+
+          <!-- Rest -->
+          <div id="timer-rest" class="timer-panel">
+            <p class="rest-label">TEMPO DE DESCANSO</p>
+            <div class="big-clock rest-clock" id="rest-display">01:30</div>
+            <div class="rest-guide">
+              <div class="rg-item"><span>INICIANTE</span><strong>2–3 min</strong></div>
+              <div class="rg-item"><span>INTERMEDIÁRIO</span><strong>60–90 s</strong></div>
+              <div class="rg-item"><span>AVANÇADO</span><strong>30–60 s</strong></div>
+              <div class="rg-item"><span>SKILL WORK</span><strong>2–5 min</strong></div>
+            </div>
+            <div class="cd-presets">
+              <button onclick="setRest(30)">30s</button>
+              <button onclick="setRest(60)">1min</button>
+              <button onclick="setRest(90)">1:30</button>
+              <button onclick="setRest(120)">2min</button>
+              <button onclick="setRest(180)">3min</button>
+            </div>
+            <div class="timer-btns">
+              <button class="tbtn tbtn-start" id="rest-start" onclick="restToggle()">START</button>
+              <button class="tbtn tbtn-reset" onclick="restReset()">RESET</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESSO -->
+      <section id="page-progresso" class="page">
+        <div class="page-header">MEU PROGRESSO</div>
+        <div class="progress-summary" id="progress-summary"></div>
+        <div class="section-title">HISTÓRICO DE TREINOS</div>
+        <div id="progress-history"></div>
+        <button class="btn-danger" onclick="clearProgress()">Limpar histórico</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL EXERCÍCIO -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ACTIVE WORKOUT OVERLAY -->
+  <div id="workout-overlay" class="workout-overlay hidden">
+    <div class="wo-header">
+      <button onclick="closeWorkout()" class="wo-back">←</button>
+      <div class="wo-title" id="wo-day-title">Segunda-Feira</div>
+      <div class="wo-progress-text" id="wo-progress-text">1 / 6</div>
+    </div>
+    <div class="wo-body">
+      <div class="wo-exercise-img" id="wo-img"></div>
+      <div class="wo-exercise-name" id="wo-name"></div>
+      <div class="wo-exercise-meta" id="wo-meta"></div>
+      <div class="wo-focus" id="wo-focus"></div>
+      <div class="wo-rest-info" id="wo-rest"></div>
+    </div>
+    <div class="wo-timer-box">
+      <div class="big-clock wo-clock" id="wo-clock">00:00</div>
+      <div class="wo-timer-btns">
+        <button class="tbtn tbtn-start" id="wo-timer-btn" onclick="woTimerToggle()">▶</button>
+        <button class="tbtn tbtn-reset" onclick="woTimerReset()">↺</button>
+      </div>
+    </div>
+    <div class="wo-nav">
+      <button class="tbtn" onclick="woPrev()">← ANTERIOR</button>
+      <button class="tbtn tbtn-start" onclick="woNext()">PRÓXIMO →</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

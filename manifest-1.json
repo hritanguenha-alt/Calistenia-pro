@@ -1,0 +1,42 @@
+{
+  "name": "Calistenia Pro",
+  "short_name": "CalisteniaPro",
+  "description": "App completo de calistenia — Do L-Sit ao Planche",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "fitness", "sports"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Treino de Hoje",
+      "short_name": "Hoje",
+      "description": "Ir direto para o treino de hoje",
+      "url": "/?page=treinos",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Cronômetro",
+      "short_name": "Timer",
+      "description": "Abrir o cronômetro",
+      "url": "/?page=timer",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
